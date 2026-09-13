@@ -2,6 +2,8 @@
 
 A comprehensive walkthrough for setting up, building, local testing, and deploying serverless applications using the AWS Serverless Application Model (AWS SAM) inside a GitHub Codespaces environment.
 
+### PDF GUIDE: [AWS SERVERLESS APPLICATION MODEL.pdf](https://github.com/user-attachments/files/32160039/AWS.SERVERLESS.APPLICATION.MODEL.pdf)
+
 ### WATCH VIDEO WALKTHROUGH HERE: https://youtu.be/munljSlhK1w
 
 
