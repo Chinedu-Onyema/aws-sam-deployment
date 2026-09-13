@@ -113,15 +113,17 @@ template.yaml: Defines AWS infrastructure resources (Lambda function, API Gatewa
 
 <PRE>sam deploy --guided</PRE>
 
-ollow the prompts to define stack configurations:
 
-Stack Name: sam-app
+2) Allow the prompts to define stack configurations:
 
-AWS Region: Select your preferred region (e.g., eu-north-1)
+   Stack Name: sam-app
 
-Confirm permissions for IAM role creation and API Gateway exposure.
+   AWS Region: Select your preferred region (e.g., eu-north-1)
 
-SAM will generate an samconfig.toml file for subsequent quick deployments (sam deploy).
+   Confirm permissions for IAM role creation and API Gateway exposure.
+
+   SAM will generate an samconfig.toml file for subsequent quick deployments (sam deploy).
+
 
 
 ## VERIFICATION & ENDPOINT TESTING
