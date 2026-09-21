@@ -1,6 +1,6 @@
 # Building & Deploying Serverless Applications with AWS SAM
 
-A comprehensive walkthrough for setting up, building, local testing, and deploying serverless applications using the AWS Serverless Application Model (AWS SAM) inside a GitHub Codespaces environment.
+This a comprehensive walkthrough for setting up, building, local testing, and deploying serverless applications using the AWS Serverless Application Model (AWS SAM) inside a GitHub Codespaces environment.
 
 ### PDF GUIDE: [AWS SERVERLESS APPLICATION MODEL.pdf](https://github.com/user-attachments/files/32160039/AWS.SERVERLESS.APPLICATION.MODEL.pdf)
 
@@ -27,23 +27,23 @@ A GitHub Account to launch GitHub Codespaces.
 
 2) Install the AWS SAM CLI in the Codespaces terminal:
 
-<PRE>curl -L https://github.com/aws/aws-sam-cli/releases/latest/download/aws-sam-cli-linux-x86_64.zip -o aws-sam-cli-linux-x86_64.zip</PRE>
-<PRE>unzip aws-sam-cli-linux-x86_64.zip -d sam-installation</PRE>
-<PRE>sudo ./sam-installation/install</PRE>
-<PRE>sam --version</PRE>
+   <PRE>curl -L https://github.com/aws/aws-sam-cli/releases/latest/download/aws-sam-cli-linux-x86_64.zip -o aws-sam-cli-linux-x86_64.zip</PRE>
+   <PRE>unzip aws-sam-cli-linux-x86_64.zip -d sam-installation</PRE>
+   <PRE>sudo ./sam-installation/install</PRE>
+   <PRE>sam --version</PRE>
 
 
 3) Install the AWS CLI:
 
-<PRE>curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"</PRE>
-<PRE>unzip awscliv2.zip</PRE>
-<PRE>sudo ./aws/install</PRE>
-<PRE>aws --version</PRE>
+   <PRE>curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"</PRE>
+   <PRE>unzip awscliv2.zip</PRE>
+   <PRE>sudo ./aws/install</PRE>
+   <PRE>aws --version</PRE>
 
 
 4) Clean up installation zip files:
 
-<PRE>rm aws-sam-cli-linux-x86_64.zip awscliv2.zip</PRE>
+   <PRE>rm aws-sam-cli-linux-x86_64.zip awscliv2.zip</PRE>
 
 
 
@@ -51,21 +51,21 @@ A GitHub Account to launch GitHub Codespaces.
 
 1) Configure your AWS credentials:
 
-<PRE>aws configure</PRE>
+   <PRE>aws configure</PRE>
 
-(Enter your AWS Access Key ID, AWS Secret Access Key, default region e.g., eu-north-1, and json output format).
+   (Enter your AWS Access Key ID, AWS Secret Access Key, default region e.g., eu-north-1, and json output format).
 
 
 2) Verify authentication identity:
 
-<PRE>aws sts get-caller-identity</PRE>
+   <PRE>aws sts get-caller-identity</PRE>
 
 
 ### Phase 3: Initializing the SAM Project
 
 1) Initialize a new SAM project interactively:
 
-<PRE>sam init</PRE>
+   <PRE>sam init</PRE>
 
 
 2) Select the following options during initialization prompts:
@@ -89,29 +89,29 @@ A GitHub Account to launch GitHub Codespaces.
 
 1) Organize environment files and navigate into the project:
 
-<PRE>mkdir AWS</PRE>
-<PRE>mv aws sam-installation AWS/</PRE>
-<PRE>cd sam-app</PRE>
+   <PRE>mkdir AWS</PRE>
+   <PRE>mv aws sam-installation AWS/</PRE>
+   <PRE>cd sam-app</PRE>
 
-Key file functions:
-hello_world/app.py: Contains the actual Python Lambda handler function logic.
-template.yaml: Defines AWS infrastructure resources (Lambda function, API Gateway, and IAM execution role).
+   Key file functions:
+   hello_world/app.py: Contains the actual Python Lambda handler function logic.
+   template.yaml: Defines AWS infrastructure resources (Lambda function, API Gateway, and IAM execution role).
 
 
 ### Phase 5: Building & Containerized Compilation
 
 1) To ensure dependencies compile cleanly without Python runtime mismatches between Codespaces and AWS Lambda, build using Docker containerization:
 
-<PRE>sam build --use-container</PRE>
+   <PRE>sam build --use-container</PRE>
 
-  --use-container pulls an official AWS Elastic Container Registry (ECR) image that mirrors the AWS Lambda execution environment.
+   --use-container pulls an official AWS Elastic Container Registry (ECR) image that mirrors the AWS Lambda execution environment.
 
 
 ### Phase 6: Guided Deployment to AWS
 
 1) Run guided deployment for initial configuration:
 
-<PRE>sam deploy --guided</PRE>
+   <PRE>sam deploy --guided</PRE>
 
 
 2) Allow the prompts to define stack configurations:
@@ -129,8 +129,8 @@ template.yaml: Defines AWS infrastructure resources (Lambda function, API Gatewa
 ## VERIFICATION & ENDPOINT TESTING
 
 1) Open the AWS CloudFormation Console to observe the created stacks:
-    sam-app: Main application stack managing the Lambda function, API Gateway, and IAM Role.
-    aws-sam-cli-managed-default: Infrastructure stack managing SAM's S3 deployment artifact staging bucket.
+   sam-app: Main application stack managing the Lambda function, API Gateway, and IAM Role.
+   aws-sam-cli-managed-default: Infrastructure stack managing SAM's S3 deployment artifact staging bucket.
 
 2) Open the Amazon API Gateway Console (or AWS Lambda Configuration tab) in your target region.
 
@@ -138,10 +138,10 @@ template.yaml: Defines AWS infrastructure resources (Lambda function, API Gatewa
 
 4) Test the API in your browser or terminal:
 
-<PRE>curl https://<api-id>.execute-api.eu-north-1.amazonaws.com/Prod/hello</PRE>
+   <PRE>curl https://<api-id>.execute-api.eu-north-1.amazonaws.com/Prod/hello</PRE>
 
-Expected Response:
-<PRE>{"message": "hello world"}</PRE>
+   Expected Response:
+   <PRE>{"message": "hello world"}</PRE>
 
 
 
@@ -149,4 +149,4 @@ Expected Response:
 
 1) To avoid ongoing charges, destroy all infrastructure resources managed by SAM:
 
-<PRE>sam delete</PRE>
+   <PRE>sam delete</PRE>
